@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://oby0euctjpkv"]
+
+[ext_resource type="PackedScene" uid="uid://cwcph05nh720" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dyggvlrpepe1a" path="res://enemy.tscn" id="2_0xm2m"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0xm2m"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_h2yge"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1bvp3"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lquwl"]
+
+[node name="Main" type="Node2D" unique_id=1109182542]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1471803793]
+position = Vector2(960, 896)
+
+[node name="Enemy" parent="." unique_id=117040215 instance=ExtResource("2_0xm2m")]
+position = Vector2(1104, 864)
+
+[node name="Player" parent="." unique_id=1694518693 instance=ExtResource("1_ig7tw")]
+position = Vector2(960, 640)
+
+[node name="PlayerWalls" type="StaticBody2D" parent="." unique_id=566595051]
+
+[node name="LowerWall" type="CollisionShape2D" parent="PlayerWalls" unique_id=764494516]
+position = Vector2(960, 856)
+shape = SubResource("WorldBoundaryShape2D_0xm2m")
+
+[node name="UpperWall" type="CollisionShape2D" parent="PlayerWalls" unique_id=1499274419]
+position = Vector2(960, 544)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_h2yge")
+
+[node name="LeftWall" type="CollisionShape2D" parent="PlayerWalls" unique_id=2068272182]
+position = Vector2(64, 576)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_1bvp3")
+
+[node name="RightWall" type="CollisionShape2D" parent="PlayerWalls" unique_id=318220685]
+position = Vector2(1728, 576)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_lquwl")
